@@ -1,0 +1,23 @@
+{
+  "name": "magpie-keepalive",
+  "version": "0.1.0",
+  "description": "从 Magpie 现有供应商中选择模型，在工作时段分散发送短请求。",
+  "license": "CC-BY-NC-4.0",
+  "type": "module",
+  "main": "./index.mjs",
+  "keywords": ["magpie", "magpie-plugin", "magpie-page"],
+  "files": ["index.mjs", "lib", "page", "ui", "test", "docs", "README.md", "LICENSE"],
+  "scripts": { "test": "bun test test" },
+  "magpie": {
+    "name": "公益站保活",
+    "page": {
+      "title": "公益站保活",
+      "file": "page/index.html",
+      "icon": "page/icon.svg",
+      "service": { "port": 34816, "option": "port" }
+    },
+    "permissions": [],
+    "options": { "port": 34816 },
+    "summary": { "zh": "工作时间内按供应商随机安排短请求，支持午休、每日次数、暂停与执行记录。默认暂停，启用后消耗所选模型的额度。" }
+  }
+}

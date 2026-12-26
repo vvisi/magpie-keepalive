@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="service-token" content="@@TOKEN@@">
+  <title>公益站保活</title>
+  <style nonce="@@NONCE@@">/* STYLES */</style>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="pulse" viewBox="0 0 24 24"><path d="M3 9a9.48 9.48 0 0 1 18 0M3 15a9.48 9.48 0 0 0 18 0M1 12h6l2.5-5 4.5 10 2.5-5H23"/></symbol>
+    <symbol id="searchIcon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="refreshIcon" viewBox="0 0 24 24"><path d="M20 5v6h-6m6-1a8 8 0 1 0-2 8"/></symbol>
+    <symbol id="playIcon" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z" fill="currentColor"/></symbol>
+    <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+  </svg>
+  <main>
+    <header>
+      <div class="heading"><svg class="logo" aria-hidden="true"><use href="#pulse"/></svg><h1>公益站保活</h1><span id="mode" class="badge">连接中</span></div>
+      <nav aria-label="页面切换">
+        <button id="settingsTab" aria-pressed="true">保活设置</button>
+        <button id="historyTab" aria-pressed="false">计划与记录</button>
+      </nav>
+    </header>
+    <div id="error" class="error" role="alert" hidden><span id="errorText"></span><button id="reload" class="link">重新载入</button></div>
+    <div id="loading">正在读取本机保活设置…</div>
+    <div id="content" hidden>
+      <div id="settings">
+        <div class="workspace">
+          <section class="left" aria-labelledby="providerTitle">
+            <div class="row">
+              <h2 id="providerTitle">选择供应商 <span id="selected"></span></h2>
+              <button id="only" class="link" aria-pressed="false">只看已选</button>
+            </div>
+            <div class="searchbar">
+              <label class="search"><svg aria-hidden="true"><use href="#searchIcon"/></svg><input id="search" type="search" placeholder="搜索名称或供应商 ID" aria-label="搜索供应商"></label>
+              <button class="icon" id="refresh" title="重新读取 Magpie 供应商" aria-label="刷新供应商"><svg><use href="#refreshIcon"/></svg></button>
+            </div>
+            <div id="providers" tabindex="0" aria-label="供应商列表"></div>
+            <p class="fine" id="catalogNote"></p>
+          </section>
+          <section class="right" aria-labelledby="scheduleTitle">
+            <div class="row"><h2 id="scheduleTitle">工作时间</h2><span class="muted" id="zone">本机时间</span></div>
+            <div id="days" role="group" aria-label="每周执行日"></div>
+            <div class="timeRow"><label for="start">工作时段</label><div class="fields"><input type="time" id="start" aria-label="上班时间" required><span>至</span><input type="time" id="end" aria-label="下班时间" required></div></div>
+            <div class="timeRow"><label class="break"><input id="rest" type="checkbox">避开午休</label><div class="fields"><input type="time" id="lunchStart" aria-label="午休开始" required><span>至</span><input type="time" id="lunchEnd" aria-label="午休结束" required></div></div>
+            <div class="ruler"><svg viewBox="0 0 400 16" preserveAspectRatio="none" id="hours" aria-label="可执行时段"></svg><div class="labels"><span>0 时</span><span>6 时</span><span>12 时</span><span>18 时</span><span>24 时</span></div></div>
+            <div class="timeRow frequency"><label for="min">每家每天</label><div class="fields"><select id="min" aria-label="每天最少次数"></select><span>至</span><select id="max" aria-label="每天最多次数"></select></div></div>
+            <p class="fine" id="rule">在可用时段内随机分配，同一家至少间隔 15 分钟。错过不补发，失败不重试。</p>
+            <div class="samples">
+              <div class="row"><h3>请求示例</h3><button id="another" class="link">换一条</button></div>
+              <p id="example"></p>
+              <p class="fine" id="promptNote"></p>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section id="history" hidden>
+        <div class="row"><h2>今日计划</h2><span id="today" class="muted"></span></div>
+        <div id="plans"></div>
+        <div class="row"><h2>执行记录</h2><span class="muted">最近 200 条</span></div>
+        <div id="events"></div>
+      </section>
+      <footer>
+        <div class="summary"><strong id="total"></strong><p id="notice" class="fine"></p></div>
+        <div class="actions">
+          <button id="pause" hidden><svg aria-hidden="true"><use href="#pauseIcon"/></svg>暂停保活</button>
+          <button id="save">保存设置</button>
+          <button id="enable" class="primary"><svg aria-hidden="true"><use href="#playIcon"/></svg>保存并启用</button>
+        </div>
+      </footer>
+      <p id="help" class="fine">请仅选择允许自动调用的站点。启用后会消耗所选模型的额度，Magpie 和插件需保持运行。</p>
+    </div>
+    <div id="toast" role="status" hidden></div>
+  </main>
+  <script nonce="@@NONCE@@">/* APP */</script>
+</body>
+</html>

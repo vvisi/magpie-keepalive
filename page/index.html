@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>公益站保活</title>
+    <style>
+      html { color-scheme: light dark }
+      body { display: grid; place-content: center; min-height: 90vh; text-align: center; font: 14px/1.6 system-ui; color: var(--magpie-fg, CanvasText); background: var(--magpie-bg, Canvas) }
+      img { margin: auto }
+    </style>
+    <script src="_magpie/bridge.js"></script>
+    <script src="boot.js" defer></script>
+  </head>
+  <body>
+    <img src="icon.svg" width="36" height="36" alt="">
+    <p id="message" role="status">正在打开公益站保活…</p>
+    <button id="retry" hidden>重新连接</button>
+  </body>
+</html>

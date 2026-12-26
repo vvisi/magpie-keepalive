@@ -1,0 +1,8 @@
+.localtest/
+.playwright-cli/
+node_modules/
+*.sqlite*
+dist/
+.env
+.env.*
+*.log
